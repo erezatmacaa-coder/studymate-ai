@@ -3,9 +3,9 @@ from openai import OpenAI
 
 from app.config import settings
 
-client = OpenAI(api_key=settings.openai_api_key)
+client = OpenAI(api_key=settings.ai_api_key, base_url=settings.ai_base_url)
 
-MODEL = "gpt-4o-mini"
+MODEL = settings.ai_model
 
 def generate_summary(text: str) -> str:
     prompt = f"""Aşağıdaki metni detaylı şekilde özetle.
@@ -26,7 +26,7 @@ Metin:
 def generate_flashcards(text: str) -> list[dict]:
     prompt = f"""Aşağıdaki metinden 5-10 arası flash card (bilgi kartı) oluştur.
 Her kartın "front" (soru/terim) ve "back" (cevap/açıklama) alanı olsun.
-Sadece JSON dizisi olarak döndür: [{"front": "...", "back": "..."}]
+Sadece JSON dizisi olarak döndür: [{{"front": "...", "back": "..."}}]
 
 Metin:
 {text[:6000]}"""
@@ -36,7 +36,7 @@ Metin:
         temperature=0.4,
     )
     content = resp.choices[0].message.content.strip()
-    content = content.removeprefix("```json").removeprefix("```").removesuffix("```")
+    content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
     return json.loads(content)
 
 def generate_quiz(text: str) -> dict:
@@ -53,5 +53,5 @@ Metin:
         temperature=0.4,
     )
     content = resp.choices[0].message.content.strip()
-    content = content.removeprefix("```json").removeprefix("```").removesuffix("```")
+    content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
     return json.loads(content)

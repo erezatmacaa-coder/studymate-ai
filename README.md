@@ -5,7 +5,7 @@ AI destekli çalışma asistanı. PDF yükle, AI ile özet, flash card ve quiz o
 ## Özellikler
 
 - 📄 **PDF Yükleme** - Sürükle-bırak ile kolay yükleme
-- 📝 **AI Özet** - GPT-4o ile detaylı özet çıkarma
+- 📝 **AI Özet** - Groq (Llama 3) veya OpenAI ile detaylı özet çıkarma
 - 🃏 **Flash Card** - Akıllı bilgi kartları oluşturma
 - ❓ **Quiz** - Çoktan seçmeli sorular
 - 🔐 **Kullanıcı Sistemi** - JWT ile güvenli giriş
@@ -16,7 +16,7 @@ AI destekli çalışma asistanı. PDF yükle, AI ile özet, flash card ve quiz o
 |--------|-----------|
 | Backend | Python, FastAPI, SQLAlchemy |
 | Frontend | React, TypeScript, TailwindCSS, Vite |
-| AI | OpenAI GPT-4o-mini |
+| AI | Groq (Llama 3) / OpenAI |
 | Auth | JWT (python-jose) |
 | PDF | pdfplumber |
 
@@ -32,12 +32,16 @@ source venv/bin/activate   # Mac/Linux
 pip install -r requirements.txt
 ```
 
-`.env` dosyası oluştur:
+`.env` dosyası oluştur (`.env.example`'ı kopyala):
 
 ```env
 DATABASE_URL=sqlite:///./studymate.db
 SECRET_KEY=random-gizli-anahtar
-OPENAI_API_KEY=sk-your-key
+
+# Groq (ücretsiz) - https://console.groq.com/keys
+AI_API_KEY=gsk_your-groq-api-key
+AI_BASE_URL=https://api.groq.com/openai/v1
+AI_MODEL=llama-3.3-70b-versatile
 ```
 
 Çalıştır:
